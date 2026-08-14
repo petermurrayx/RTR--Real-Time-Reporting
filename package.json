@@ -1,0 +1,56 @@
+{
+  "name": "rtr-real-time-reporting",
+  "productName": "RTR",
+  "version": "0.1.0",
+  "description": "Real-Time Reporting: local intranet server for quick report form submission, with a native admin panel.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "db:verify": "node src/db/selftest.js",
+    "db:seed": "node src/db/seed.js",
+    "csv:verify": "node src/main/csvSelftest.js",
+    "server:verify": "node src/server/selftest.js",
+    "firstrun:verify": "node src/main/firstRunSelftest.js",
+    "formpage:verify": "node src/server/formPageSelftest.js",
+    "ui:verify": "electron src/main/uiSelftest.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^43.3.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0"
+  },
+  "build": {
+    "appId": "com.rtr.realtimereporting",
+    "productName": "RTR",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "!src/db/selftest.js",
+      "!src/db/seed.js",
+      "!src/main/uiSelftest.js",
+      "!src/main/firstRunSelftest.js",
+      "!src/main/csvSelftest.js",
+      "!src/server/selftest.js",
+      "!src/server/formPageSelftest.js",
+      "package.json"
+    ],
+    "asar": true,
+    "publish": null,
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

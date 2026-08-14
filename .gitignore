@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+
+# Personal Claude Code config — contributors should use their own
+.claude/
+
+# Runtime output — captured stdout/stderr from running the app, not source
+*.log
+rtr-log.txt
+rtr-err.txt
+
+# Local runtime data — never ship or commit real report data
+data/*.sqlite
+data/*.sqlite-journal

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RTR Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <nav class="sidebar">
+      <div id="company-name" class="company-name"></div>
+      <h1>RTR Admin</h1>
+      <p class="app-subtitle">Real Time Reporting</p>
+      <button class="nav-btn" data-view="forms">Forms</button>
+      <button class="nav-btn" data-view="reports">Reports</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+    </nav>
+    <main id="view" class="content"></main>
+  </div>
+
+  <!-- Populated by app.js on first run only, before the app is usable —
+       see the "first run" comment there for why this blocks everything
+       else. -->
+  <div id="first-run-root"></div>
+
+  <!-- Plain scripts, no bundler: shared helpers first, then each screen
+       module (which attaches itself to window.Screens), then app.js which
+       wires nav clicks and renders the first screen. There is no standalone
+       Questions screen — question create/edit is a step-by-step flow inside
+       the Forms wizard (see PROJECT_SPEC.md). IP Whitelist is no longer its
+       own tab either — whitelist.js is still loaded here because
+       settings.js calls into it directly (composition, not duplication). -->
+  <script src="shared.js"></script>
+  <script src="screens/forms.js"></script>
+  <script src="screens/reports.js"></script>
+  <script src="screens/whitelist.js"></script>
+  <script src="screens/settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
